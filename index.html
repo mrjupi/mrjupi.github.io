@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>mrjupi</title>
+<meta name="theme-color" content="#0b0b0b">
+<title>mrjupi — Principal Developer</title>
 
 <style>
 * {
@@ -13,102 +14,289 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg: #0b0b0b;
+    --surface: #111;
+    --border: #242424;
+    --text: #ededed;
+    --muted: #858585;
+    --accent: #c6f36b;
+}
+
 body {
-    background: #0c0c0c;
-    color: #ededed;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 24px;
 }
 
 .container {
-    width: 100%;
-    max-width: 760px;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 100px 0 45px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 110px;
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.intro {
+    margin-bottom: 100px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
 }
 
 .profile {
     display: flex;
     align-items: center;
-    gap: 24px;
-    margin-bottom: 45px;
+    gap: 26px;
+    margin-bottom: 30px;
 }
 
 .pfp {
-    width: 105px;
-    height: 105px;
-    border-radius: 22px;
+    width: 88px;
+    height: 88px;
     object-fit: cover;
-    background: #1b1b1b;
+    border-radius: 18px;
+    background: var(--surface);
 }
 
 h1 {
-    font-size: 38px;
-    letter-spacing: -1.5px;
-    margin-bottom: 8px;
+    font-size: clamp(42px, 8vw, 66px);
+    letter-spacing: -4px;
+    line-height: 1;
+    font-weight: 650;
 }
 
-.subtitle {
-    color: #888;
-    font-size: 15px;
+.role {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
 }
 
 .description {
-    color: #aaa;
-    line-height: 1.8;
+    max-width: 590px;
+    color: #a0a0a0;
     font-size: 15px;
-    max-width: 580px;
-    margin-bottom: 45px;
+    line-height: 1.9;
 }
 
-.section-title {
+section {
+    margin-bottom: 75px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 27px;
+}
+
+.section-heading h2 {
     font-size: 12px;
-    color: #666;
+    font-weight: 600;
+    letter-spacing: 1.7px;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
+    color: #777;
+    white-space: nowrap;
+}
+
+.section-heading::after {
+    content: "";
+    height: 1px;
+    width: 100%;
+    background: var(--border);
+}
+
+.experience {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.experience:first-of-type {
+    border-top: 1px solid var(--border);
+}
+
+.company {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.position {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.date {
+    color: #666;
+    font-size: 12px;
+    white-space: nowrap;
+    padding-top: 4px;
 }
 
 .skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 45px;
+    gap: 9px;
 }
 
 .skill {
-    background: #151515;
-    border: 1px solid #252525;
-    padding: 12px 17px;
-    border-radius: 9px;
-    font-size: 14px;
-    color: #ccc;
-    transition: 0.2s;
+    padding: 11px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: #c4c4c4;
+    font-size: 13px;
+    transition: border-color .2s, color .2s;
 }
 
 .skill:hover {
-    border-color: #777;
+    border-color: #555;
     color: white;
 }
 
-.bottom {
-    border-top: 1px solid #222;
-    padding-top: 20px;
+.pricing {
+    margin-bottom: 85px;
+}
+
+.price-card {
+    max-width: 390px;
+    background: var(--surface);
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color .2s, transform .2s;
+}
+
+.price-card:hover {
+    border-color: #444;
+    transform: translateY(-3px);
+}
+
+.price-label {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.price {
+    font-size: 52px;
+    font-weight: 650;
+    letter-spacing: -3px;
+}
+
+.currency {
+    font-size: 25px;
+    vertical-align: top;
+    margin-right: 3px;
+}
+
+.period {
+    font-size: 13px;
+    font-weight: 400;
+    color: #777;
+    letter-spacing: 0;
+}
+
+.price-description {
+    color: #888;
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.price-divider {
+    height: 1px;
+    background: #292929;
+    margin: 25px 0;
+}
+
+.price-detail {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #777;
+}
+
+.price-detail span:last-child {
+    color: #ddd;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
     color: #555;
     font-size: 12px;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 550px) {
+    .container {
+        padding-top: 55px;
+    }
+
+    header {
+        margin-bottom: 80px;
+    }
+
     .profile {
         align-items: flex-start;
         flex-direction: column;
-        gap: 18px;
+        gap: 22px;
     }
 
     h1 {
-        font-size: 32px;
+        letter-spacing: -2.5px;
+    }
+
+    .experience {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    footer {
+        gap: 15px;
+        flex-wrap: wrap;
     }
 }
 </style>
@@ -117,47 +305,127 @@ h1 {
 <body>
 <div class="container">
 
-    <div class="profile">
-        <img class="pfp" src="assets/pfp.webp" alt="Profile picture">
+    <header>
+        <div class="logo">mrjupi<span style="color:var(--accent)">.</span></div>
 
-        <div>
-            <h1>mrjupi</h1>
-            <div class="subtitle">Developer · Modder</div>
+        <div class="status">
+            <span class="status-dot"></span>
+            Developer
         </div>
-    </div>
+    </header>
 
-    <p class="description">
-        I'm a developer interested in programming, software and Minecraft modding.
-        I work with multiple programming languages and have experience developing
-        mods using Fabric.
-    </p>
+    <main>
 
-    <div class="section-title">Languages</div>
+        <div class="intro">
+            <div class="eyebrow">Introduction</div>
 
-    <div class="skills">
-        <div class="skill">Java</div>
-        <div class="skill">C++</div>
-        <div class="skill">Rust</div>
-        <div class="skill">Go</div>
-        <div class="skill">Zig</div>
-        <div class="skill">Assembly</div>
-    </div>
+            <div class="profile">
+                <img class="pfp" src="assets/pfp.webp" alt="mrjupi">
 
-    <div class="section-title">Other experience</div>
+                <div>
+                    <h1>mrjupi</h1>
+                    <div class="role">Principal Developer</div>
+                </div>
+            </div>
 
-    <div class="skills">
-        <div class="skill">Fabric Modding</div>
-        <div class="skill">Minecraft Development</div>
-    </div>
+            <p class="description">
+                Principal Developer with experience at SAP.
+                Interested in software engineering, systems development
+                and building software across a range of technologies.
+                Also experienced in Minecraft mod development using Fabric.
+            </p>
+        </div>
 
-    <div class="bottom">
-        © <span id="year"></span> mrjupi
-    </div>
+        <section>
+            <div class="section-heading">
+                <h2>Experience</h2>
+            </div>
+
+            <div class="experience">
+                <div>
+                    <div class="company">SAP</div>
+                    <div class="position">Principal Developer</div>
+                </div>
+
+                <div class="date">Professional experience</div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Languages</h2>
+            </div>
+
+            <div class="skills">
+                <div class="skill">Java</div>
+                <div class="skill">C++</div>
+                <div class="skill">Rust</div>
+                <div class="skill">Go</div>
+                <div class="skill">Zig</div>
+                <div class="skill">Assembly</div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Additional experience</h2>
+            </div>
+
+            <div class="skills">
+                <div class="skill">Fabric</div>
+                <div class="skill">Minecraft Modding</div>
+                <div class="skill">Software Development</div>
+            </div>
+        </section>
+
+        <section class="pricing">
+            <div class="section-heading">
+                <h2>Pricing</h2>
+            </div>
+
+            <div class="price-card">
+                <div class="price-label">FULL-TIME</div>
+
+                <div class="price">
+                    <span class="currency">$</span>129
+                    <span class="period">/ year</span>
+                </div>
+
+                <p class="price-description">
+                    Full-time access with an annual payment.
+                </p>
+
+                <div class="price-divider"></div>
+
+                <div class="price-detail">
+                    <span>Plan</span>
+                    <span>Full-time</span>
+                </div>
+
+                <div class="price-detail">
+                    <span>Billing</span>
+                    <span>Yearly</span>
+                </div>
+
+                <div class="price-detail">
+                    <span>Total</span>
+                    <span>$129 / year</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>© <span id="year"></span> mrjupi</span>
+        <span>Personal portfolio</span>
+    </footer>
 
 </div>
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+
 </body>
 </html>
